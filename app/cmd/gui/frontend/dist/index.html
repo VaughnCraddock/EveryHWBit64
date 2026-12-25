@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoSpec</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">🔍 GoSpec <span id="ver" class="ver"></span></div>
+  <div class="actions">
+    <button id="btn-copy">Copy Summary</button>
+    <button id="btn-bench">Run Benchmarks</button>
+    <button id="btn-save">Save Reports</button>
+    <button id="btn-refresh">Refresh</button>
+  </div>
+</header>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main id="main"><p class="loading">Collecting this PC's specifications…</p></main>
+</div>
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

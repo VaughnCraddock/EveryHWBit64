@@ -42,6 +42,13 @@ and bandwidth, disk read. These carry over as the Phase 1 bench set.
 
 1. Base merge: GoSpec core (static info, SPD, existing benches) into
    the EveryHWBit64 shell; new collapsible-section UI skeleton.
+   BASE LANDED Dec 24, 2026: GoSpec v1.1.0 source pushed to this
+   repo - app/ (Go app, complete), spd/gospec-spd + spd/apidump
+   (sidecar source), spd/pc-scripts. NOT in the repo (binary or
+   third-party, restorable at build time): PawnIO driver .bin
+   resources and installer, NuGet package caches (spd/localnuget),
+   the .NET SDK tarball (spd/tools), RAMSPDToolkit research libs
+   (spd/research), and all bin/obj/publish build outputs.
 2. Live sensors: LibreHardwareMonitor sidecar on the signed PawnIO
    driver (same driver story as GoSpec's SPD add-on).
 3. Full SMART: bundle smartmontools, parse smartctl JSON output,

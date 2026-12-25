@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>gospec-spd</AssemblyName>
+    <RootNamespace>GoSpecSpd</RootNamespace>
+    <!-- The sidecar must never write to the SPD or the SMBus: it only reads.
+         RAMSPDToolkit is MPL-2.0 (Blacktempel); PawnIO is installed separately
+         by its own signed installer. -->
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="RAMSPDToolkit-NDD" Version="1.6.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- PawnIO SMBus modules (from the PawnIO project, via
+         LibreHardwareMonitor's resource set; GPL-2.0, see
+         Resources/PawnIo/COPYING). Loaded into the already-installed
+         PawnIO driver at runtime; GoSpec never installs a driver. -->
+    <EmbeddedResource Include="Resources\PawnIo\SmbusI801.bin" LogicalName="GoSpecSpd.Resources.PawnIo.SmbusI801.bin" />
+    <EmbeddedResource Include="Resources\PawnIo\SmbusPIIX4.bin" LogicalName="GoSpecSpd.Resources.PawnIo.SmbusPIIX4.bin" />
+    <EmbeddedResource Include="Resources\PawnIo\SmbusNCT6793.bin" LogicalName="GoSpecSpd.Resources.PawnIo.SmbusNCT6793.bin" />
+    <EmbeddedResource Include="Resources\PawnIo\SmbusIntelSkylakeIMC.bin" LogicalName="GoSpecSpd.Resources.PawnIo.SmbusIntelSkylakeIMC.bin" />
+  </ItemGroup>
+</Project>
